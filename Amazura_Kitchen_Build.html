@@ -1,0 +1,351 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Amazura Kitchen Build</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: concept rendering package for an investor and PM
+   IDEA a lit glass kitchen core seen at night, like a stage set model you can turn in your hands
+   PICTURE live 3D model of ground floor + basement, exploded so both levels and the stair/chute link read at once
+   COLOUR near-black club ground, warm white ink, hibachi flame orange accent, club magenta support
+   TYPE Barlow Condensed 700 (signage) + Barlow
+   LAYOUT title strip, full-width 3D stage with view buttons, then program / link / code notes in columns; phone stacks */
+:root{color-scheme:dark;--bg:#111114;--panel:#1a1a1f;--line:#2e2e36;--ink:#f3efe8;--mute:#a9a4b0;--flame:#ff6a2b;--club:#d94aa8;--steel:#c9ced6}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(34px,5vw,52px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0}
+h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:0 0 10px}
+h3{font:600 17px/1.3 Barlow,sans-serif;margin:18px 0 4px}
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.lede{color:var(--mute);max-width:62ch;margin:8px 0 0}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.figs div{font:700 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.figs span{display:block;font:500 13px/1.3 Barlow,sans-serif;color:var(--mute);margin-top:4px}
+.stage{position:relative;height:clamp(440px,70vh,780px);background:radial-gradient(ellipse at 50% 30%,#22202a,#0b0b0d 70%);border-block:1px solid var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(-50%,-100%);font:600 13px/1.2 Barlow,sans-serif;white-space:nowrap;background:rgba(14,14,17,.82);border:1px solid var(--line);border-left:3px solid var(--flame);padding:3px 7px;border-radius:3px}
+.lb.b{border-left-color:#5fb6c9}.lb.c{border-left-color:var(--club)}
+.bar{position:absolute;left:max(2vw,12px);right:max(2vw,12px);bottom:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar button{font:600 14px Barlow,sans-serif;color:var(--ink);background:rgba(20,20,24,.88);border:1px solid #444;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.bar button:hover{border-color:var(--flame)}
+.bar button[aria-pressed=true]{background:var(--flame);border-color:var(--flame);color:#140a05}
+.bar label{display:flex;align-items:center;gap:8px;font-size:14px;background:rgba(20,20,24,.88);border:1px solid #444;border-radius:999px;padding:6px 14px;min-height:44px}
+.bar input[type=range]{width:110px;accent-color:var(--flame)}
+.hint{position:absolute;top:12px;right:max(2vw,12px);font-size:13px;color:var(--mute);background:rgba(14,14,17,.7);padding:4px 10px;border-radius:4px}
+.cap{position:absolute;top:12px;left:max(2vw,12px);max-width:min(440px,60%);font-size:14px;line-height:1.4;background:rgba(14,14,17,.82);padding:8px 12px;border-radius:4px;border:1px solid var(--line)}
+.cap b{color:var(--flame)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols>section{border-top:2px solid var(--line);padding-top:14px}
+.cols>section:first-child{border-top-color:var(--flame)}
+ul{margin:6px 0 0;padding-left:18px}li{margin:4px 0}
+.k{color:var(--mute);font-size:14px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;font-size:14px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.cap{display:none}}
+@media(max-width:600px){.lb{font-size:12px}.hint{display:none}.bar button{padding:8px 12px;font-size:13px}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<header class="band"><div class="wrap top">
+  <div>
+    <h1>Amazura Kitchen Build: Nakis Quick Bites</h1>
+    <p class="lede">Modeled as a glass-walled hibachi station under a wood-clad soffit sitting in the middle of the shop, with a dark-tiled back-of-house kitchen behind it against the club-side wall. Customers browse wooden carts, a pastry case and shelving on polished concrete under exposed ducts and pendants, order at a wood-front counter or a kiosk, and pick up at a heat-lamp counter. Glass doors look through to the club's neon bar.</p>
+  </div>
+  <div class="figs">
+    <div>10′ × 8′<span>glass chef station</span></div>
+    <div>19′ × 12′<span>back-of-house kitchen</span></div>
+    <div>2 + 1<span>order points + heat-lamp pickup</span></div>
+  </div>
+</div></header>
+
+<div class="stage" id="stage">
+  <canvas id="cv" aria-label="3D model of the proposed kitchen and basement"></canvas>
+  <div class="lbls" id="lbls"></div>
+  <div class="cap" id="cap"></div>
+  <div class="hint">Drag to orbit, scroll or pinch to zoom</div>
+  <div class="bar" id="bar">
+    <button data-v="overview">Both floors</button>
+    <button data-v="street">Street entry</button>
+    <button data-v="club" aria-pressed="true">Inside the shop</button>
+    <button data-v="inside">Chef's view</button>
+    <button data-v="basement">Basement prep</button>
+    <button data-v="plan">Plan</button>
+    <label>Lift floor <input type="range" id="ex" min="0" max="20" step="1" value="15"></label>
+    <button id="lt" aria-pressed="true">Labels</button>
+  </div>
+</div>
+
+<main class="band"><div class="wrap">
+  <div class="cols">
+    <section>
+      <h2>Ground floor: the look</h2>
+      <ul>
+        <li><b>Glass chef station</b> (10′ × 8′): a glass box with a dark-tile griddle island and a steel hood, capped by a wood-clad soffit. The chef faces the street.</li>
+        <li><b>Back-of-house kitchen</b> (19′ × 12′) against the club-side wall: rear cook line under a wall hood, produce lifts, the stair down, and the <b>club pass</b> in the club-side wall.</li>
+        <li><b>Staff doors</b>: double swing doors with portholes between the station and the side aisle, as in the reference.</li>
+        <li><b>Heat-lamp pickup counter</b> beside the station for finished orders.</li>
+        <li><b>Order counter</b> with a wood front, two POS screens and a hanging menu screen, plus a courier shelf.</li>
+        <li><b>Customer area</b>: two wooden rolling carts with plated dishes, a lit pastry case at the storefront, LED-edged kiosks, browse shelving and an open cooler.</li>
+        <li><b>Finishes</b>: polished concrete floor, exposed dark ceiling with round ducts and track rails, warm pendant lights.</li>
+        <li><b>Club view</b>: glass doors in the club-side wall look onto the club bar with a neon-lit backbar.</li>
+        <li><b>Main club entrance</b> next door: the ticket booth corridor with the street door, security check and ticket booth, unchanged. No pass window on the ticket booth side.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Basement: prep-area plan</h2>
+      <ul>
+        <li><b>Main prep hall</b> along the street wall.</li>
+        <li><b>The 40′ × 12′ room under the kitchen</b> takes the stair, lift landing and receiving, dry storage, and dish and pot wash.</li>
+        <li><b>Walk-in cooler</b> (11′ room), <b>walk-in freezer</b> (10′ room), staff WC and lockers in the 13′ end room.</li>
+        <li>The existing 2′ slab, the existing stair at the hallway end and the elevator at the club end stay.</li>
+      </ul>
+      <h3>The floor cut</h3>
+      <p class="k">A 11¾′ × 7′ opening inside the back-of-house kitchen for a U-stair (3½′ runs, 19 risers at about 7½″), plus two 3′ × 3′ lift shafts. All land in the 40′ room.</p>
+    </section>
+    <section>
+      <h2>Considertions</h2>
+      <ul>
+        <li>Open cooking, but the real kitchen work is hidden in the back-of-house block, which is easier to fit out and keep clean.</li>
+        <li>Customer loop is shorter on the club side, because the back-of-house block fills that wall. In exchange there is far more cooking and prep space upstairs.</li>
+        <li>Code-two hoods (station canopy and the rear line) both need FDNY suppression and grease ducts; the glass box needs rated glazing near the griddle; DOHMH sinks and drains in both kitchen areas.</li>
+        <li>The look (wood, tile, lighting, carts) is styled after the reference; equipment is still massing only.</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2 style="margin-top:36px">Space schedule (concept)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Space</th><th>Floor</th><th>Size</th><th>Serves</th></tr></thead>
+    <tbody id="sched"></tbody>
+  </table></div>
+  <p class="note">Sizes follow the Rev B existing-conditions drawings (75′ × 32′ floor plate, kitchen space 38′ to 63′, basement rooms of 40′, 11′, 10′ and 13′ along the back wall, with the 40′ room under the kitchen) and rounded. They will be checked against the measured drawings before anything is priced or filed. Equipment is shown as massing only.</p>
+</div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const sched=[["Glass chef station","Ground","10′ × 8′","Show cooking"],["Back-of-house kitchen","Ground","19′ × 12′","Club pass + all orders"],["Heat-lamp pickup counter","Ground","3′ × 5′","Walk-in + courier"],["Order counter + menu screen","Ground","4′ × 2½′","Walk-in customers"],["Customer area (carts, pastry case, shelving, cooler)","Ground","~450 sf","Walk-in customers"],["Main prep hall","Basement","~55′ × 15′","Kitchen"],["40′ room under kitchen","Basement","40′ × 12′","Kitchen"],["Walk-in cooler / freezer","Basement","11′ + 10′ rooms","Kitchen"],["U-stair + 2 produce lifts","Both","11¾′ × 7′ opening","Staff + stock"]];
+document.getElementById('sched').innerHTML=sched.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+
+const stage=document.getElementById('stage'),cv=document.getElementById('cv'),lbls=document.getElementById('lbls'),cap=document.getElementById('cap');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.85;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0b0b0d,140,260);
+const cam=new THREE.PerspectiveCamera(40,1,0.5,600);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.495;
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
+const mat={
+ clubF:M(0x17151c,{roughness:.35}),pubF:M(0x8d8a84,{roughness:.45}),conc:M(0x8f8c86,{roughness:.22,metalness:.15}),tile:M(0x232326,{roughness:.5}),quarry:M(0x8a3a28,{roughness:.6}),slab:M(0x5a5752),
+ wall:M(0x2b2a30),wallL:M(0xb8b3a8),steel:M(0xc9ced6,{metalness:.45,roughness:.35}),steelD:M(0x6d7178,{metalness:.4,roughness:.45}),
+ wood:M(0x9a6a3f,{roughness:.55}),dark:M(0x1c1c20),white:M(0xe9eaec,{roughness:.4}),epoxy:M(0x6d7d7a,{roughness:.35}),
+ grid:M(0x3a2a40,{emissive:0x5a1850,emissiveIntensity:.35}),
+ flame:M(0x331100,{emissive:0xff5a1a,emissiveIntensity:1.2}),heat:M(0x331100,{emissive:0xff9a40,emissiveIntensity:1.2}),
+ led:M(0x220018,{emissive:0xd94aa8,emissiveIntensity:1.4}),sign:M(0x221005,{emissive:0xff6a2b,emissiveIntensity:1.1}),
+ cyan:M(0x0b2228,{emissive:0x5fb6c9,emissiveIntensity:.9}),rail:M(0x222226,{metalness:.6,roughness:.4}),
+ glass:new THREE.MeshPhysicalMaterial({color:0xcfe8ff,transparent:true,opacity:.16,roughness:.05,metalness:.1,depthWrite:false,side:THREE.DoubleSide}),
+ shaft:new THREE.MeshPhysicalMaterial({color:0x9fb9c8,transparent:true,opacity:.35,roughness:.1,metalness:.3,depthWrite:false})
+};
+const G=new THREE.Group(),Bm=new THREE.Group();scene.add(G,Bm);[G,Bm].forEach(g=>{g.scale.x=-1;g.position.x=75});
+const front=[];
+function B(x0,x1,y0,y1,z0,z1,m,p=G,shadow=true){const g=new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),o=new THREE.Mesh(g,m);o.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);if(shadow&&!m.transparent){o.castShadow=true;o.receiveShadow=true}p.add(o);return o}
+
+/* ---------- GROUND FLOOR (y=0 floor, 11' ceiling). Rev B: club 0-38, kitchen space 38-63, service strip 63-75 ---------- */
+B(0,75,-1,0,0,20.5,mat.slab);B(0,75,-1,0,27.5,32,mat.slab);B(0,48,-1,0,20.5,27.5,mat.slab);B(59.75,75,-1,0,20.5,27.5,mat.slab);
+front.push(B(-6,81,-1.2,-.05,-12,0,M(0x4a4946),G));front.push(B(-6,81,-1.3,-.4,-12.5,-12,M(0x6a6964),G));
+B(0,38,0,.03,0,32,mat.clubF);B(38,63,0,.03,0,20.5,mat.conc);B(38,63,0,.03,27.5,32,mat.conc);B(38,48,0,.03,20.5,27.5,mat.conc);B(59.75,63,0,.03,20.5,27.5,mat.conc);
+B(44,54,.03,.05,9,20.4,mat.quarry);B(41,48,.03,.05,20.4,32,mat.quarry);B(48,60,.03,.05,27.5,32,mat.quarry);B(59.75,60,.03,.05,20.4,27.5,mat.quarry);
+B(63,75,0,.03,0,32,M(0x55524e));
+// perimeter; back wall has a club pass opening x49-56
+B(-.7,44,0,11,32,32.7,mat.wall);B(48,60,0,11,32,32.7,mat.wall);B(63,75.7,0,11,32,32.7,mat.wall);B(60,63,7.2,11,32,32.7,mat.wall);B(60,63,0,7.2,32.2,32.5,mat.glass);B(61.45,61.55,0,7.2,32.1,32.6,mat.steelD);B(44,48,0,3.6,32,32.7,mat.wall);B(44,48,7,11,32,32.7,mat.wall);
+B(44,48,3.6,7,32.2,32.5,mat.glass);B(44,48,3.4,3.6,32.7,33.7,mat.wood);B(44,48,7,7.3,32.7,32.9,mat.led);
+B(-.7,0,0,11,0,32,mat.wall);B(75,75.7,0,11,0,32,mat.wall);
+front.push(B(0,31.5,0,11,-.4,0,mat.wall));front.push(B(35.5,38,0,11,-.4,0,mat.wall));front.push(B(31.5,35.5,8,11,-.4,0,mat.wall));front.push(B(31.5,35.5,0,8,-.3,-.2,mat.glass));front.push(B(30.8,36.2,8.6,9.6,-.9,-.4,mat.led));
+// storefront x38-63, door 60-63
+front.push(B(38,59.5,0,1.2,-.4,0,mat.dark));front.push(B(38,63,1.2,9.5,-.25,-.15,mat.glass));front.push(B(38,63,9.5,11,-.4,0,mat.dark));
+for(let x=38;x<=63;x+=5.5)front.push(B(x-.15,x+.15,1.2,9.5,-.35,-.05,mat.steelD));
+front.push(B(63,75,0,11,-.4,0,mat.wall));
+front.push(B(41,56,9.7,10.8,-.55,-.4,mat.sign));
+// club partition = west face of the core, pass window z 10-17
+B(37.6,38,0,11,0,32,mat.wall);
+// club (west)
+B(1,4.5,0,3.6,5,27,mat.dark);B(.8,4.7,3.6,3.8,5,27,mat.wood);B(0,1,1,9,5,27,mat.led,G,false);
+for(let i=0;i<5;i++)for(let j=0;j<4;j++)B(10+i*3.2,13.9+i*3.2,.03,.06,9+j*3.2,11.9+j*3.2,mat.grid,G,false);
+[[25,5],[25,27],[8,29]].forEach(([x,z])=>{B(x-1,x+1,0,3.4,z-1,z+1,mat.steelD);B(x-1.6,x+1.6,3.4,3.55,z-1.6,z+1.6,mat.dark)});
+B(0,38,10.6,11,31.5,32,mat.led,G,false);
+// main club entrance: corridor-sized ticket booth room between kitchen and club (x30-37.6)
+{const blue=M(0x1f4f9e,{roughness:.5});
+B(29.6,30,0,11,0,22,mat.wall);B(29.6,30,0,11,27,32,mat.wall);B(29.6,30,8,11,22,27,mat.wall);
+B(30,37.6,.03,.05,0,32,M(0x2a3348,{roughness:.4}));
+B(30,30.1,0,9,0,22,blue);B(37.5,37.6,0,9,0,32,blue);
+[31,34.4].forEach(x=>{B(x,x+.3,0,7,6.6,7.4,mat.steelD);B(x+2.5,x+2.8,0,7,6.6,7.4,mat.steelD);B(x,x+2.8,7,7.4,6.6,7.4,mat.steelD)});
+B(34.4,37.5,0,3.6,19,25,mat.dark);B(34.3,34.4,3.6,7.5,19,25,mat.glass);B(34.4,37.5,7.5,8,19,25,mat.dark);B(34.3,34.4,3.8,4.6,21,23,mat.cyan,G,false);B(33.8,34.4,3.4,3.6,19,25,mat.wood);
+for(let z=10;z<18;z+=2.5){B(32.6,32.75,0,3,z,z+.15,mat.steel);B(32.6,32.75,2.8,2.9,z,z+2.5,mat.led,G,false)}
+}
+// club beyond the back wall (context only)
+B(0,75,-.2,0,32.7,44,mat.clubF);B(0,75,0,.6,43.6,44,mat.led,G,false);
+for(let i=0;i<4;i++)for(let j=0;j<3;j++)B(20+i*3.2,22.9+i*3.2,.03,.06,35+j*2.8,37.6+j*2.8,mat.grid,G,false);
+[[46,38],[60,37],[66,40]].forEach(([x,z])=>{B(x-1,x+1,0,3.4,z-1,z+1,mat.steelD);B(x-1.6,x+1.6,3.4,3.55,z-1.6,z+1.6,mat.dark)});
+// service strip: restrooms + existing stair along east wall (lands on the B1 stair)
+B(63,63.4,0,11,0,8,mat.wall);B(63,63.4,0,11,11,32,mat.wall);B(63.4,70.5,0,11,20,20.4,mat.wall);B(66.7,67,0,11,20.4,32,mat.wall);
+B(70.6,75,-1,.03,14,28,M(0x2a2a2e),G);B(70.5,70.6,0,3.4,14,28,mat.rail);
+/* ---------- OPTION C: glass chef box + back-of-house block ---------- */
+const H=8.5;
+// glass chef box x44-54 z9-17, wood-clad soffit above
+B(44,54,0,H,8.9,9.05,mat.glass);B(43.85,44,0,H,9,17,mat.glass);B(54,54.15,0,H,9,14,mat.glass);
+[44,49,54].forEach(x=>B(x-.08,x+.08,0,H,8.85,9.1,mat.steel));[44,54].forEach(x=>B(x-.08,x+.08,0,H,16.9,17.1,mat.steel));
+B(43.5,54.5,H,11,8.5,17.5,mat.wood);B(43.6,54.4,H-.15,H,8.6,17.4,mat.steelD);
+B(45.5,52.5,6.8,H-.15,11.5,16,mat.steel);
+B(45,53,0,2.95,12.3,15.5,mat.tile);B(44.9,53.1,2.95,3.1,12.2,15.6,mat.steel);B(45.6,52.4,3.1,3.18,12.7,15.1,mat.flame,G,false);
+B(44.2,53.8,0,1.2,9.1,9.6,mat.tile);
+// staff gap behind the box (z17-20.4), tile side walls, double swing doors to the east aisle
+B(43.8,44.2,0,11,17,20.4,mat.tile);B(54,54.4,0,11,17,17.5,mat.tile);B(54,54.4,7.3,11,17.5,20.4,mat.tile);
+B(54.1,54.3,0,7.3,17.55,18.95,mat.steel);B(54.1,54.3,0,7.3,19.0,20.35,mat.steel);B(54.3,54.35,4.6,5.6,18,18.6,mat.glass);B(54.3,54.35,4.6,5.6,19.4,20,mat.glass);
+// back-of-house block x41-60 z20.4-32 (dark tile walls)
+B(41,44,0,11,20,20.4,mat.tile);B(54,60,0,11,20,20.4,mat.tile);B(40.6,41,0,11,20,32,mat.tile);B(60,60.4,0,11,20,32,mat.tile);
+// expo + heat lamp pickup counter on the east side of the box
+B(54.4,57.6,0,3,11.5,16.8,mat.steel);B(54.3,57.7,3,3.12,11.4,16.9,mat.steel);B(54.4,57.6,4.6,4.75,12,16.3,mat.steel);
+[12.6,14.15,15.7].forEach(z=>{B(55.9,56.1,4.75,7.5,z-.1,z+.1,mat.steelD);const c=new THREE.Mesh(new THREE.ConeGeometry(.55,.7,16,1,true),mat.heat);c.position.set(56,4.95,z);G.add(c)});
+// BOH: lifts, rear line + wall hood, club pass counter, prep
+[[21,24],[24.5,27.5]].forEach(([a,b])=>{B(41.5,44.5,0,7.5,a,b,mat.shaft);B(41.5,44.5,7.5,8,a,b,mat.steelD);B(44.5,44.55,0,6.6,a+.4,b-.4,mat.steel)});
+B(48.5,59.6,0,3,29.6,31.8,mat.steel);B(49.5,52.5,3,3.08,30,31.4,mat.flame,G,false);B(53.5,56.5,3,3.08,30,31.4,mat.heat,G,false);B(48.3,59.8,7,9,29,32,mat.steel);
+B(44,48,0,3.4,30.4,31.8,mat.steel);
+const rail=(x0,x1,z0,z1)=>{B(x0,x1,3.35,3.5,z0,z1,mat.rail);B(x0,x1,0,3.4,z0,z1,mat.glass)};
+rail(48,59.75,20.35,20.5);rail(47.85,48,20.5,24);rail(48,59.75,27.5,27.65);
+// order counter (wood front, POS) + menu screen, courier shelf
+B(58.6,62.6,0,3.4,10.5,13.2,mat.wood);B(58.4,62.8,3.4,3.6,10.3,13.4,mat.dark);
+[59.6,61.6].forEach(x=>{B(x,x+.9,3.6,4.5,11.2,11.35,mat.cyan,G,false);B(x+.35,x+.55,3.6,3.9,11.3,11.5,mat.steelD)});
+B(58.8,62.4,7.4,9.6,13.3,13.45,mat.cyan,G,false);B(60.5,60.7,9.6,11,13.35,13.45,mat.steelD);
+B(61.6,63,0,6.2,15.5,19.5,mat.dark);[1.2,2.7,4.2].forEach(y=>B(61.6,63,y,y+.1,15.5,19.5,mat.wood));
+// customer area: polished concrete loop, pastry case, wooden carts, kiosks, shelving, cooler
+const pal=[0xff6a2b,0xf2c14e,0x7cc36a,0xe85d75,0xf4f1ea,0x5fb6c9];let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const goodsZ=(x0,x1,z0,z1,y)=>{const n=Math.floor((z1-z0)/.8);for(let i=0;i<n;i++){const w=.45+rnd()*.3;B(x0,x1,y,y+.35+rnd()*.25,z0+.1+i*.8,z0+.1+i*.8+w,M(pal[(rnd()*pal.length)|0],{roughness:.5}),G)}};
+B(52.5,58.5,0,2.7,.6,3,mat.steel);B(52.5,58.5,2.7,5,.7,2.9,mat.glass);B(52.5,58.5,5,5.15,.6,3,mat.steelD);
+[2.9,3.9].forEach(y=>{B(52.7,58.3,y,y+.06,.8,2.8,mat.glass);for(let i=0;i<7;i++)B(52.9+i*.78,53.4+i*.78,y+.06,y+.36,1.2,2.4,M([0xd9a35c,0xc47a3a,0xf0d9a8][i%3],{roughness:.6}))});
+B(52.6,58.4,4.85,4.9,.8,2.8,mat.heat,G,false);
+const plate=new THREE.CylinderGeometry(.42,.32,.12,20),food=new THREE.SphereGeometry(.3,12,8,0,Math.PI*2,0,Math.PI/2);
+const pm=M(0xf2f0ea,{roughness:.3});
+[[40.5,4],[46.5,4]].forEach(([x,z])=>{[.5,2.2,3.7].forEach(y=>B(x,x+5,y,y+.18,z,z+2.4,mat.wood));B(x,x+5,.5,3.7,z+2.3,z+2.4,mat.wood);
+  [[x,z],[x+4.85,z],[x,z+2.25],[x+4.85,z+2.25]].forEach(([a,c])=>{B(a,a+.15,.3,4,c,c+.15,mat.rail);const w=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,.12,10),mat.rail);w.rotation.x=Math.PI/2;w.position.set(a+.07,.18,c+.07);G.add(w)});
+  [2.38,3.88].forEach(y=>{for(let i=0;i<3;i++){const p=new THREE.Mesh(plate,pm);p.position.set(x+.9+i*1.6,y+.06,z+1.1);G.add(p);const fd=new THREE.Mesh(food,M(pal[(rnd()*4)|0],{roughness:.7}));fd.position.set(x+.9+i*1.6,y+.12,z+1.1);G.add(fd)}})});
+[[38.9,11.5],[58,22.5]].forEach(([x,z])=>{B(x-.5,x+.5,0,4.2,z-.6,z+.6,mat.steelD);B(x-.55,x+.55,3.1,4.1,z-.65,z-.6,mat.cyan,G,false);B(x-.52,x-.48,0,4.2,z-.62,z+.62,mat.led,G,false)});
+B(38,39.6,0,6.6,14,26,mat.wood);[.6,2.1,3.6,5.1].forEach(y=>{B(38,39.8,y-.12,y,14,26,mat.wood);goodsZ(38.3,39.5,14.2,25.8,y)});
+B(61.4,63,0,7,21,27.5,mat.dark);B(61.3,61.4,1,6.6,21.2,27.3,mat.cyan,G,false);[1.5,3,4.5].forEach(y=>goodsZ(61.5,62.6,21.4,27.2,y));
+// exposed ceiling: ducts, track rails, pendants
+const duct=(x0,x1,y,z,r)=>{const d=new THREE.Mesh(new THREE.CylinderGeometry(r,r,x1-x0,18),mat.rail);d.rotation.z=Math.PI/2;d.position.set((x0+x1)/2,y,z);G.add(d)};
+duct(38,63,10.2,5.5,.75);duct(38,63,10.4,19,.55);
+B(38,63,10.75,10.85,2.5,2.62,mat.rail);B(38,63,10.75,10.85,12,12.12,mat.rail);
+const pend=(x,z,y)=>{B(x-.03,x+.03,y,11,z-.03,z+.03,mat.rail);const c=new THREE.Mesh(new THREE.ConeGeometry(.4,.6,14,1,true),mat.rail);c.position.set(x,y-.2,z);G.add(c);const b=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),mat.heat);b.position.set(x,y-.45,z);G.add(b)};
+[[42.9,5.2],[49,5.2],[46.6,5.6],[55.5,2],[60.5,9.5],[61.5,9.5]].forEach(([x,z],i)=>pend(x,z,i<3?7.6:8.2));
+// club bar beyond the back wall: neon backbar seen through the glass doors
+B(50,70,0,3.6,35.5,37.3,mat.dark);B(49.8,70.2,3.6,3.8,35.3,37.5,mat.wood);B(50,70,.3,.5,35.4,35.5,mat.led,G,false);
+B(50,70,1,9,42.6,43.5,mat.dark);[2.4,4.2,6].forEach((y,k)=>{B(50.2,69.8,y,y+.08,42,42.6,k%2?mat.cyan:mat.led,G,false);for(let i=0;i<24;i++)B(50.4+i*.8,50.7+i*.8,y+.08,y+.9,42.1,42.4,M(0x221630,{emissive:[0xd94aa8,0x7a5cff,0x5fb6c9][(i+k)%3],emissiveIntensity:.8}))});
+
+/* ---------- BASEMENT (floor y=-12). Rev B: open zone z0-15, rooms z15-27, 2' slab z27-29 ---------- */
+const Y=-12,BD=29;
+B(0,75,Y-1,Y,0,BD,mat.epoxy,Bm);
+B(-.7,75.7,Y,-1,BD,BD+.7,mat.wallL,Bm);B(-.7,0,Y,-1,0,BD,mat.wallL,Bm);B(75,75.7,Y,-1,0,BD,mat.wallL,Bm);
+front.push(B(0,75,Y,-1,-.7,0,mat.wallL,Bm));
+B(0,75,Y,Y+2,27,29,M(0x8f8b83),Bm);
+const ws=(a,b)=>B(a,b,Y,-1,15,15.4,mat.wallL,Bm);
+ws(0,9);ws(12,13);ws(34.7,36);ws(57,58);ws(61,71);
+[13,23,34.7].forEach(x=>B(x,x+.3,Y,-1,15.4,27,mat.wallL,Bm));
+B(13.6,22.7,Y,Y+9,15.8,26.8,mat.white,Bm);B(16.5,19.5,Y,Y+7,15.7,15.8,mat.steelD,Bm);
+B(23.6,34.3,Y,Y+9,15.8,26.8,mat.white,Bm);B(27.5,30.5,Y,Y+7,15.7,15.8,mat.steelD,Bm);
+B(6.2,12.8,Y,Y+8,22.3,26.8,mat.wallL,Bm);B(.5,5.5,Y,Y+6,25,26.8,mat.steelD,Bm);
+// B1 (35-75) under the kitchen
+B(37,46,Y,Y+.03,15.6,20.5,mat.sign,Bm,false);
+[[21,24],[24.5,27.5]].forEach(([a,b])=>{B(41.5,44.5,Y,-1,a,b,mat.shaft,Bm);B(41.8,44.2,Y+.5,Y+.8,a+.3,b-.3,mat.steel,Bm);B(42,44,Y+.8,Y+3.3,a+.5,b-.5,M(0x7cc36a,{roughness:.6}),Bm)});
+const rs=12/19,tr=11/12,mid=Y+rs*9.5;
+for(let i=0;i<9;i++){const y=-rs*(i+1);B(48+i*tr,48+(i+1)*tr,y-.35,y,24,27.5,mat.steelD,Bm)}
+B(56.25,59.75,mid-.4,mid,20.5,27.5,mat.steelD,Bm);
+for(let i=0;i<9;i++){const y=mid-rs*(i+1);B(56.25-(i+1)*tr,56.25-i*tr,y-.35,y,20.5,24,mat.steelD,Bm)}
+B(48,56.3,-12+.2,-.2,23.8,24.2,mat.rail,Bm);
+B(60.5,66,Y,Y+3,23.8,26.8,mat.steel,Bm);B(60.5,62.5,Y,Y+6,19.5,23.4,mat.steelD,Bm);
+for(let i=0;i<2;i++){B(64.3+i*3.2,66.1+i*3.2,Y,Y+7,16.5,26.5,mat.steelD,Bm);for(let k=1;k<5;k++)B(64.3+i*3.2,66.1+i*3.2,Y+k*1.6,Y+k*1.6+.1,16.5,26.5,mat.steel,Bm)}
+// existing east stair in B1 (meets the ground-floor stair)
+for(let i=0;i<16;i++){const top=-1-i*(11/16);B(71,75,Y,top,27.125-i*.875,28-i*.875,mat.steelD,Bm)}
+// prep hall
+[[14,4,24],[14,9,24],[46,9,8]].forEach(([x,z,w])=>{for(let i=0;i<w;i+=6.5){B(x+i,x+i+6,Y,Y+3,z,z+2.5,mat.steel,Bm)}});
+B(47,57,Y,Y+3.2,.6,2.8,mat.steel,Bm);B(47.5,50.5,Y+2.2,Y+3.1,.9,2.5,mat.steelD,Bm);B(51.2,54.2,Y+2.2,Y+3.1,.9,2.5,mat.steelD,Bm);
+B(58,60,Y,Y+3.2,.6,2.4,mat.steel,Bm);B(40,42,Y,Y+3.2,.6,2.2,mat.steel,Bm);
+B(58,60.5,Y,Y+4.5,9,11.5,mat.steelD,Bm);
+// sidewalk cellar doors + roller chute
+B(64,68,-.04,0.08,-6,-1,mat.steel,G);B(65.96,66.04,.08,.12,-6,-1,mat.steelD,G);
+const ch=new THREE.Mesh(new THREE.BoxGeometry(3,.4,13),mat.steel);ch.position.set(66,-6.4,1.2);ch.rotation.x=-0.8;Bm.add(ch);
+// elevator bay + exterior stair at west end (context)
+B(-6,-.7,Y,-1,14,27,mat.steelD,Bm);
+
+/* ---------- LIGHTS ---------- */
+scene.add(new THREE.HemisphereLight(0x7a7a96,0x181414,.38));
+const sun=new THREE.DirectionalLight(0xc8d4ff,.35);sun.position.set(70,90,-50);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:10,far:250});sun.target.position.set(40,0,16);scene.add(sun,sun.target);
+const pl=(c,i,d,x,y,z,p)=>{const l=new THREE.PointLight(c,i,d,1.6);l.position.set(x,y,z);p.add(l)};
+pl(0xffb070,1.7,36,49,7,13.5,G);pl(0xffa060,1.0,30,52,6,28,G);pl(0xffc890,.65,26,45,7,4.5,G);pl(0xffc890,.55,22,56,7,6,G);pl(0xffc890,.55,20,60.5,7,10,G);pl(0x9a6bff,1.3,30,60,6,40,G);
+pl(0xd94aa8,1.4,40,16,8,16,G);pl(0x5f7bd9,.8,30,6,8,28,G);pl(0x7aa2ff,1.1,26,34,8,10,G);pl(0x7aa2ff,.8,20,34,8,24,G);pl(0xd94aa8,1.2,35,45,7,38,G);
+pl(0xdfeeff,1.1,45,30,-3,8,Bm);pl(0xdfeeff,1.1,45,55,-3,8,Bm);pl(0xdfeeff,.8,30,42,-3,21,Bm);pl(0xdfeeff,.8,30,64,-3,21,Bm);pl(0xdfeeff,.5,25,18,-3,21,Bm);
+
+/* ---------- LABELS ---------- */
+const L=[
+ ['Glass chef station',49,10,13,'g',''],['Heat-lamp pickup',56,6.6,14,'g',''],['Order counter + menu screen',60.6,9.8,12,'g',''],['Courier shelf',62.3,6.5,17.5,'g',''],
+ ['Pastry case',55.5,5.4,1.8,'g',''],['Wooden grab-and-go carts',46,4.4,5.2,'g',''],['Order kiosk',38.9,4.6,11.5,'g',''],['Browse shelving',39,7.5,20,'g',''],['Open cooler',62,7.8,24,'g',''],
+ ['Back-of-house kitchen',47,11.4,25,'g',''],['Staff doors',54.3,7.8,19,'g',''],['New stair down',54,4,24,'g',''],['Produce lifts',43,9,24.3,'g',''],['Rear cook line',54,9.5,30.5,'g',''],['Club pass (club side)',46,7.8,32.5,'g','c'],
+ ['Club bar (neon)',60,9.5,43,'g','c'],['Glass doors to club',61.5,8,32.5,'g','c'],['Club',16,6,16,'g','c'],['Main club entrance',33.5,9.8,-1,'g','c'],['Ticket booth',36,8.6,22,'g','c'],
+ ['Existing stair down',73,3,21,'g',''],['Restrooms',67,4,26,'g',''],
+ ['Main prep hall',30,-8,6,'b','b'],['Walk-in cooler',29,-2.5,21,'b','b'],['Walk-in freezer',18,-2.5,21,'b','b'],['Staff WC + lockers',6,-4,21,'b','b'],
+ ['Dry storage',66,-4,21,'b','b'],['Receiving + lift landing',41,-10,18,'b','b'],['Dish + pot wash',63,-7,25,'b','b'],['B1, 40′ room under kitchen',52,-1.5,16,'b','b'],['Existing 2′ slab',8,-9.5,28,'b','b'],['Existing stair (both levels)',73,-5,21,'b','b'],['Elevator bay',-3,-3,20,'b','b']
+].map(([t,x,y,z,grp,cls])=>{const d=document.createElement('div');d.className='lb '+cls;d.textContent=t;lbls.appendChild(d);return{d,v:new THREE.Vector3(x,y,z),grp}});
+let showL=true;
+
+/* ---------- VIEWS ---------- */
+const V={
+ overview:{p:[-28,64,-54],t:[38,-3,15],ex:18,cut:true,c:'<b>Both floors.</b> The ground floor is lifted off the basement so you can see the stair and produce lifts that join them.'},
+ street:{p:[25,6.2,-24],t:[25,4,16],ex:0,cut:false,c:'<b>Street entry at night.</b> Through the storefront: the pastry case and carts up front, the glass hibachi station lit under its wood soffit behind them.'},
+ club:{p:[12,5.2,1.5],t:[30,3.8,17],ex:0,cut:false,c:'<b>Inside the shop.</b> The reference view: carts and pastry case in front, the glass hibachi station in the middle, the order counter and menu screen to the right, the club bar glowing beyond.'},
+ inside:{p:[26,5.8,19.6],t:[26,2.6,6],ex:0,cut:false,c:"<b>Chef's view.</b> Behind the griddle, facing customers through the glass, with the heat-lamp pickup to the left."},
+ basement:{p:[-8,6,-20],t:[36,-8,17],ex:20,cut:true,c:'<b>Basement prep.</b> Prep hall along the street wall, walk-ins and dry storage at the back, the stair and lifts land in the 40′ room directly under the kitchen.'},
+ plan:{p:[37.5,74,20.4],t:[37.5,0,21],ex:0,cut:true,c:'<b>Plan.</b> Ground floor from above: club side at the top, street at the bottom, club and ticket booth to the left, stairs and hallway to the right. Lift the floor to compare with the basement.'}
+};
+const ex=document.getElementById('ex');let exT=+ex.value,exC=exT,anim=null;
+function setCut(c){front.forEach(o=>o.visible=!c)}
+function go(k,instant){const v=V[k];if(!v)return;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));
+ cap.innerHTML=v.c;setCut(v.cut);exT=v.ex;ex.value=v.ex;
+ const p0=cam.position.clone(),t0=ctl.target.clone(),p1=new THREE.Vector3(...v.p),t1=new THREE.Vector3(...v.t);
+ if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){cam.position.copy(p1);ctl.target.copy(t1);exC=exT;anim=null;return}
+ anim={p0,t0,p1,t1,s:performance.now()}}
+document.getElementById('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='lt'){showL=!showL;b.setAttribute('aria-pressed',showL);lbls.hidden=!showL;return}
+ go(b.dataset.v);try{history.replaceState(null,'','#'+b.dataset.v)}catch(_){}});
+ex.addEventListener('input',()=>{exT=+ex.value});
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+const tmp=new THREE.Vector3();
+function frame(now){
+ if(anim){let k=Math.min(1,(now-anim.s)/1100);k=k<.5?4*k*k*k:1-(-2*k+2)**3/2;cam.position.lerpVectors(anim.p0,anim.p1,k);ctl.target.lerpVectors(anim.t0,anim.t1,k);if(k>=1)anim=null}
+ exC+=(exT-exC)*.12;G.position.y=exC;
+ ctl.update();R.render(scene,cam);
+ if(showL){const w=stage.clientWidth,h=stage.clientHeight,top=cam.position.y>90;
+  L.forEach(l=>{tmp.copy(l.v);tmp.x=75-tmp.x;if(l.grp==='g')tmp.y+=exC;
+   const hideB=l.grp==='b'&&exC<4&&cam.position.y>-1;tmp.project(cam);
+   const vis=!hideB&&!(l.grp==='g'&&l.b2)&&tmp.z<1&&Math.abs(tmp.x)<1.05&&Math.abs(tmp.y)<1.05;l.d.hidden=!vis;
+   l.x=(tmp.x+1)/2*w;l.y=(1-tmp.y)/2*h;l.on=vis});
+  const placed=[];L.filter(l=>l.on).sort((a,b)=>a.y-b.y).forEach(l=>{const bw=l.d.offsetWidth||120;
+   const hit=placed.some(q=>Math.abs(q.x-l.x)<(q.w+bw)/2+4&&Math.abs(q.y-l.y)<26);
+   if(hit){l.d.hidden=true;return}placed.push({x:l.x,y:l.y,w:bw});l.d.style.left=l.x+'px';l.d.style.top=l.y+'px'})}
+ requestAnimationFrame(frame)}
+const start=(location.hash||'').slice(1);go(V[start]?start:'club',true);
+requestAnimationFrame(frame);
+window.amazuraView=k=>go(k,true);window.amazuraCam=(p,t)=>{anim=null;cam.position.set(...p);ctl.target.set(...t)};
+}
+</script>
+
+</body></html>
